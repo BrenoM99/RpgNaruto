@@ -257,7 +257,7 @@ function open(id){
     const v=d[el.dataset.k];
     if(el.type==="checkbox")el.checked=!!v;else if(v!==undefined)el.value=v;
   });
-  calc();{const c1=syncGrant(isCursed(d)),c2=syncAff();if(c1||c2)persist()}renderAll();E("sheet").onclick=listClick;DS={};DRES="";renderDice();E("dice").onclick=diceClick;
+  calc();{const c0=migrate(d),c1=syncGrant(isCursed(d)),c2=syncAff();if(c0||c1||c2)persist()}renderAll();E("sheet").onclick=listClick;DS={};DRES="";renderDice();E("dice").onclick=diceClick;
   const pf=E("phf");
   if(pf)pf.onchange=()=>{
     const f=pf.files[0];if(!f)return;const fr=new FileReader();
@@ -307,6 +307,18 @@ function syncGrant(on){
   if(!on&&i>=0){L.splice(i,1);return true}
   return false;
 }
+const OLD={"Grande Furacão da Folha": [414924359, 414924359, 3, 4], "Impacto da Flor de Cerejeira": [-2063492204, -180809963, 3, 4], "Rajada de Leões": [1587661722, 1587661722, 3, 4], "Emboscada Ilusória": [518290762, 518290762, 3, 4], "Jutsu Bola de Fogo": [-522860678, 898939134, 3, 4], "Técnica Flor de Fênix": [1635800358, -1411097879, 3, 4], "Grande Destruição": [282462375, 1129430825, 3, 4], "Palma Vendaval": [1393581555, -1944850937, 3, 4], "Técnica da Prisão de Água": [-636366645, -547720660, 3, 4], "Ondas Furiosas": [-342370567, 1492569626, 3, 4], "A Técnica do Clone de Água": [553451240, -2025099733, 3, 4], "Deslocamento Subterrâneo": [1224394135, 1013967354, 3, 4], "Torneamento da Palma Rasgadora de Terra": [-857871632, -303817422, 3, 4], "Presas do Raio Rastreador": [-1276862269, 626231813, 3, 4], "Liberação de Raio: Sobrecarga": [1944368997, 1944368997, 3, 4], "Corte Horizontal de Relâmpago Violento": [-1866900188, 412917074, 3, 4], "Manipulação do Moinho de Vento de Lâminas Triplas": [77501434, -1515847525, 3, 4], "Técnica de Invocação": [150772118, 150772118, 3, 4], "Embuir Arma": [-469449260, -1839099051, 3, 4], "Chakra Cíclico": [1078203715, 1002243420, 3, 4], "Lótus Frontal": [1754461900, 1754461900, 6, 9], "Poderoso Furacão da Folha": [-2039893317, -2039893317, 6, 9], "Facada Infernal": [-66545415, -66545415, 6, 9], "Ilusão Demoníaca: Aprisionamento da Árvore Assassina": [-821529539, -821529539, 6, 9], "Flauta Demoníaca: Correntes Ilusórias de Som": [-1237196149, -1237196149, 6, 9], "Estilo Fogo: Bomba do Dragão Flamejante": [-311749629, -311749629, 6, 9], "Estilo Fogo: Grande Aniquilação por Fogo": [-615961430, -615961430, 6, 9], "Estilo Fogo: Técnica do Grande Dragão de Fogo": [-59777449, -59777449, 6, 9], "Estilo Fogo: Cinzas Ardentes": [1268238582, 1268238582, 6, 9], "Estilo Vento: Atsugai": [976955243, 976955243, 6, 9], "Estilo Vento: Esfera de Vácuo": [-1755213519, -1755213519, 6, 9], "Estilo Vento: Onda de Vácuo": [-1924034145, -1924034145, 6, 9], "Técnica da Grande Foice da Doninha": [1526222039, 1526222039, 6, 9], "Estilo Água: Cinco Tubarões Famintos": [468607834, 468607834, 6, 9], "Estilo Água: Formação da Parede de Água": [-1899218595, -1899218595, 6, 9], "Estilo Água: Técnica do Grande Braço de Água": [-164999768, -164999768, 6, 9], "Estilo Água: Onda de Impacto Explosiva": [290977417, 290977417, 6, 9], "Mil Agulhas Voadoras de Água da Morte": [1290233755, 1290233755, 6, 9], "Técnica do Revólver de Água": [1023790203, 1023790203, 6, 9], "Estilo Terra: Muralha de Terra": [1503152111, 1503152111, 6, 9], "Estilo Terra: Parede de Lama": [-1126984439, -1126984439, 6, 9], "Estilo Terra: Técnica Sanduíche": [-1304636120, -1304636120, 6, 9], "Estilo Terra: Destruição de Rochas": [-244017185, -244017185, 6, 9], "Estilo Raio: Gian": [-721359744, -721359744, 6, 9], "Estilo Raio: Pantera Negra": [1422057510, 1422057510, 6, 9], "Corte do Raijin Voador": [341541295, 341541295, 6, 9], "Barreira: Prisão Cúpula de Terra": [1118231657, 1118231657, 6, 9], "Barreira: Formação da Cobertura": [905207120, 905207120, 6, 9], "Fuuinjutsu: Octopus Hold": [-633089802, -633089802, 6, 9], "Parede de Ferro Selada": [-237153007, -237153007, 6, 9], "Método de Formação da Barreira": [-1088143766, -1088143766, 6, 9], "Invocação: Rashōmon": [740936506, 740936506, 6, 9], "Invocação: Dança da Decapitação Rápida": [-129102568, -129102568, 6, 9], "Jutsu Potente": [-1720128257, -2096250037, null, null], "Afinidade Elemental Menor": [-156257254, 319339807, null, null]};
+const h32=s=>{let h=5381;for(const c of s)h=((h<<5)+h+c.charCodeAt(0))|0;return h};
+function migrate(d){
+  let ch=false;const L=d.L;if(!L)return false;
+  [["jut","jut"],["hab","pod"]].forEach(([k,ck])=>(L[k]||[]).forEach(x=>{
+    const m=OLD[x.t];if(!m||x.g)return;const hb=h32(x.b||"");
+    const e=CAT[ck].find(e=>e[1]===x.t);if(!e)return;
+    if(m[0]!==m[1]&&hb===m[0]){x.b=e[2];if(k==="jut"&&m[3]!=null)x.c=m[3];ch=true}
+    else if(k==="jut"&&hb===m[1]&&x.c===m[2]&&m[2]!==m[3]){x.c=m[3];ch=true}
+  }));
+  return ch;
+}
 const hn=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
 const fmtN=v=>(Math.round(v*100)/100).toLocaleString("pt-BR");
 const ESP_RE=/Espa[çc]o\s*(\d+(?:[.,]\d+)?)/i;
@@ -318,7 +330,7 @@ function updInv(){
   const used=((d.L||{}).inv||[]).reduce((s,x)=>s+itemSp(x),0);
   el.textContent="Espaço: "+fmtN(used)+" / "+fmtN(max);el.style.color=used>max?"#a3281f":"";el.style.fontWeight="bold";
 }
-function ageBase(a){if(!a)return[0,0];if(a<=14)return[10,10];if(a<=19)return[13,12];if(a<=41)return[16,13];return[13,12]}
+function ageBase(a){if(!a)return[0,0];if(a<=14)return[12,10];if(a<=19)return[14,12];if(a<=41)return[16,13];return[14,12]}
 const PAL={
 sephy:{"--paper1":"#f3f4fc","--paper2":"#c6cbea","--brown":"#3b2f5e","--brown2":"#5b5a99","--cream":"#f4f6fb","--gold":"#9fb0dc","--field":"#fbfcff","--ink":"#1f1a33"},
 kira:{"--paper1":"#fff1e2","--paper2":"#ffc3b8","--brown":"#8c1630","--brown2":"#c4223f","--cream":"#fff0dc","--gold":"#7fdc98","--field":"#fffaf3","--ink":"#3a0f1a"},
@@ -335,15 +347,15 @@ function calc(){
   document.querySelectorAll("[data-lab]").forEach(o=>o.textContent=o.dataset.lab+(mm&&MM.includes(o.dataset.lab)?" +2":""));
   const lvl=Math.min(Math.max(n("nivel"),1),15),up=Math.max(lvl-1,0),[pvB,cdB]=ageBase(n("idade")),tot=[];
   document.querySelectorAll("[data-attr]").forEach(o=>o.value=A(o.dataset.attr));
-  document.querySelectorAll("[data-tr]").forEach(o=>o.value=d["sk"+o.dataset.tr+"_t"]?lvl:0);
-  document.querySelectorAll("[data-tot]").forEach(o=>{const i=+o.dataset.tot;tot[i]=(i===9?nVit:0)+A(o.dataset.a)+(d["sk"+i+"_t"]?lvl:0)+n("sk"+i+"_b");o.value=tot[i]});
+  document.querySelectorAll("[data-tr]").forEach(o=>o.value=d["sk"+o.dataset.tr+"_t"]?(lvl>>1):0);
+  document.querySelectorAll("[data-tot]").forEach(o=>{const i=+o.dataset.tot;tot[i]=(i===9?nVit:0)+A(o.dataset.a)+(d["sk"+i+"_t"]?(lvl>>1):0)+n("sk"+i+"_b");o.value=tot[i]});
   E("o_pvm").value=pvB+(PAT[d.patente]||0)+up*(3+n("a_CON"))+nVit*lvl;
   const habs=((d.L||{}).hab||[]).map(x=>hn(x.t));let pcb=0,bj=null;
   habs.forEach(t=>{if(/chakra (incessante|ilimitado)/.test(t))pcb+=2*lvl});
   for(const b of BIJU){if(habs.some(t=>t.includes(b[0]))){bj=b;break}}
   if(bj)pcb+=bj[2];
   pcb+=3*nPer;
-  E("o_pcm").value=7+up*(1+n("a_ESP"))+pcb;
+  E("o_pcm").value=6+up*(2+n("a_ESP"))+pcb;
   E("o_bck").value=bj?bj[1]:0;E("bckrow").style.display=bj?"":"none";E("bckn").textContent=bj?"("+bj[0]+")":"";
   E("o_cdn").value=10+(tot[14]||0);E("o_cdg").value=10+(tot[11]||0);
   E("o_cd").value=cdB+(tot[4]||0)+n("equip");
@@ -389,12 +401,13 @@ function rollDmg(x){
 }
 function renderList(k){
   const a=arr(k),d=DB[cur]||{},aff=[d.elem,d.elem2].filter(Boolean);
+  const jEff=x=>{const c=jCost(x);return c==null?null:(jEl(x)&&aff.includes(jEl(x))?Math.max(1,c-1):c)};
   const idx=a.map((_,i)=>i);
-  if(k==="jut")idx.sort((p,q)=>(jCost(a[p])??1e9)-(jCost(a[q])??1e9)||p-q);
+  if(k==="jut")idx.sort((p,q)=>(jEff(a[p])??1e9)-(jEff(a[q])??1e9)||p-q);
   E("L_"+k).innerHTML=`<div class="lh">${k==="inv"?'<span id="invsp" style="margin-right:auto"></span>':""}<button class="btn nb" data-act="pick" data-l="${k}">Escolher do livro</button><button class="btn nb" data-act="new" data-l="${k}">${LB[k]}</button></div>`+(a.length?"":`<p class="empty">Nada por aqui ainda.</p>`)+idx.map(i=>{
     const x=a[i],ed=ED.has(x);
     let tags="";
-    if(k==="jut"){const c=jCost(x),e=jEl(x),ok=aff.includes(e);tags=`<span class="tags">${x.g?'<span class="tg on">Marca</span>':""}${c!=null?`<span class="tg">${c} Ck</span>`:""}${e?`<span class="tg ${ok?"ok":"no"}">${e}${ok?" ✓ afinidade":""}</span>`:""}</span>`}
+    if(k==="jut"){const c=jEff(x),e=jEl(x),ok=aff.includes(e),red=ok&&c!==jCost(x);tags=`<span class="tags">${x.g?'<span class="tg on">Marca</span>':""}${c!=null?`<span class="tg">${c} Ck${red?" (−1)":""}</span>`:""}${e?`<span class="tg ${ok?"ok":"no"}">${e}${ok?" ✓ afinidade":""}</span>`:""}</span>`}
     if(k==="hab"&&x.on&&hn(x.t).includes("marca da maldicao"))tags='<span class="tags"><span class="tg on">Ligada</span></span>';else if(k==="hab"&&x.g==="af")tags='<span class="tags"><span class="tg on">Desbloqueado</span></span>';
     const w=k==="inv"?parseWeapon(x):null;
     return `<div class="it" data-l="${k}" data-i="${i}"><button class="ith" data-act="tog" aria-expanded="${!!x.o}"><span class="chev">${x.o?"▴":"▾"}</span><b>${esc(x.t)||"Sem título"}</b>${k==="inv"&&itemSp(x)?`<small style="margin-left:auto;margin-right:8px">${fmtN(itemSp(x))} esp.</small>`:""}${tags}</button>`+
@@ -523,59 +536,59 @@ Rank D · 1 Ck|Técnica de Shuriken Manipulada|Livre · Curto · Armas de Arreme
 Rank D · 1 Ck|Técnica do Deslocamento Instantâneo|Movimento · Curto · Pessoal. +6 m de deslocamento e passa por inimigos despercebido. Verdadeiro (+2 Ck, nível 4): vira ação livre; atacar no mesmo turno dá vantagem se não estiver adjacente.
 Rank D · 1 Ck|Técnica de Clonagem|Padrão · Curto · Pessoal · Percepção anula. 3 clones ilusórios; se o adversário falhar na Percepção não consegue atingir você na rodada. Verdadeiro (+1 Ck, nível 3): 3 clones seus ou de outras pessoas; se passar em um, os outros permanecem.
 Rank D · 1 Ck|Vendaval da Folha|Padrão · Toque · 1 Pessoa. Rasteira giratória: 1d6+For e derruba. Verdadeiro (+2 Ck): 1d12+For, não levanta no primeiro turno, -3 de deslocamento e desvantagem para correr/fugir.
-Rank C · Taijutsu · 3 Ck|Grande Furacão da Folha|Padrão · Toque · 1 Ser. 3d4+For. Verdadeiro (+2 Ck, nível 6): 4d6+For e o alvo fica sem agir por um turno.
-Rank C · Taijutsu · 3 Ck|Impacto da Flor de Cerejeira|Padrão · Toque · 1 Ser. 1d20+For com -5 no teste para acertar; terreno difícil em 4 m de diâmetro. Verdadeiro (+3 Ck, nível 5): sem desvantagem, +1 na margem de ameaça, rola de novo o dano se tirar 1 ou 2.
-Rank C · Taijutsu · 3 Ck|Rajada de Leões|Padrão · Toque · 1 Ser. 2d6+Des. Verdadeiro (+2 Ck, nível 5): +1d6 de dano por ponto de For ou Des (o maior).
-Rank C · Genjutsu · 3 Ck|Emboscada Ilusória|Padrão · Médio · Ilusão até 6 m · Cena · Percepção desacredita. Imagem ou som simples; some se você sair a 8 m. Verdadeiro (+1 Ck): até 12 m, imagem e som combinados, odores, sensações e texturas.
-Rank C · Ninjutsu · Fogo · 3 Ck|Jutsu Bola de Fogo|Padrão · Curto · Cone 6 m · Reflexo parcial. 4d4+4 de Fogo. Verdadeiro (+3 Ck, nível 4): alcance Médio, cone 12 m, 6d6 de Fogo.
-Rank C · Ninjutsu · Fogo · 3 Ck|Técnica Flor de Fênix|Padrão · Médio · 1 Ser · Reflexo parcial. 8d2 de Fogo. Verdadeiro (+3 Ck, nível 4): 8d4 e +4 na DT.
-Rank C · Ninjutsu · Vento · 3 Ck|Grande Destruição|Padrão · Curto · Cone 8 m · Reflexo parcial. 3d5+For de Vento; empurra 8 m. Verdadeiro (+2 Ck, nível 4): desarma, -3 nas perícias por 2 turnos, 4d5.
-Rank C · Ninjutsu · Vento · 3 Ck|Palma Vendaval|Padrão · Médio · Cone 8 m · Reflexo parcial. 1d6 a 1d12 de Impacto; empurra 20 m e 10 m de altura. Verdadeiro (+2 Ck, nível 5): derruba todos os itens e -5 na defesa até o fim da cena.
-Rank C · Ninjutsu · Água · 3 Ck|Técnica da Prisão de Água|Padrão · Toque · 1 Pessoa · Sustentada · Reflexo anula. Esfera de água: imobiliza e, sem ar, 8 de dano de Água por rodada. Vida da prisão = chakra do usuário + 10. Verdadeiro (+3 Ck, nível 6): até 3 ninjas, alcance curto.
-Rank C · Ninjutsu · Água · 3 Ck|Ondas Furiosas|Padrão · Curto · Cone 9 m · Reflexo anula. 2d10 de Água; empurra 6 m. Verdadeiro (+2 Ck, nível 4): cone 15 m, empurra 12 m mesmo se esquivar.
-Rank C · Ninjutsu · Água · 3 Ck|A Técnica do Clone de Água|Padrão · Pessoal · Cena. 3 cópias ilusórias: +6 na Defesa (cada ataque que erra remove uma; cópia atingida reduz o bônus em 2). Verdadeiro (+2 Ck, nível 5): 5 cópias e +10.
-Rank C · Ninjutsu · Terra · 3 Ck|Deslocamento Subterrâneo|Movimento · Pessoal · Cena. Mergulha no solo; só pode sair ou se deslocar (dobra deslocamento); +6 Defesa e adversários atacam com desvantagem. Verdadeiro (+2 Ck, nível 5): não pode ser acertado enquanto mergulhado.
-Rank C · Ninjutsu · Terra · 3 Ck|Torneamento da Palma Rasgadora de Terra|Padrão · Curto · Esfera 5 m · Reflexo parcial. 4d4+For de Terra; -2 na defesa dos alvos. Verdadeiro (+3 Ck, nível 5): esfera 8 m, 3d8+For, -4 na defesa e 1d6 por turno na área.
-Rank C · Ninjutsu · Raio · 3 Ck|Presas do Raio Rastreador|Padrão · Curto · 1 ser · Reflexo parcial. 4d4 de Raio, +2 na DT. Verdadeiro (+2 Ck, nível 6): golpe inevitável.
-Rank C · Ninjutsu · Raio · 3 Ck|Liberação de Raio: Sobrecarga|Padrão · Pessoal · Cena. +100% de velocidade: um golpe desarmado a mais e +1 em Des. Verdadeiro (+6 Ck, nível 5): +200%, ação padrão extra, +2 em Des; no fim da cena fica 1 dia sem usar chakra.
-Rank C · Ninjutsu · Raio · 3 Ck|Corte Horizontal de Relâmpago Violento|Padrão · Toque · 1 ser. 2d8+For de Raio. Verdadeiro (+3 Ck, nível 5): cada uso na cena soma +1d8 de dano (+1d4 se errar).
-Rank C · Ninjutsu · Outros · 3 Ck|Manipulação do Moinho de Vento de Lâminas Triplas|Padrão · Toque · 1/2 seres. Até 4 shurikens que acertam sem falha. Verdadeiro (+5 Ck, nível 6): todas acertam crítico.
-Rank C · Ninjutsu · Outros · 3 Ck|Técnica de Invocação|Completo · Toque · Círculo de 3 m · Cena. Invoca criaturas ou objetos por contrato; é preciso conhecer um usuário que ofereça o contrato.
-Rank C · Ninjutsu · Outros · 3 Ck|Embuir Arma|Completo · Toque · 1 Arma · Cena. Escolha um elemento (Fogo, Raio, Terra, Ar ou Água): a arma causa +1d6 desse tipo. Verdadeiro (+2 Ck, nível 4): +1d8 e +1 no teste de acerto.
-Rank C · Ninjutsu · Outros · 3 Ck|Chakra Cíclico|Ação · Pessoal · Cena. Recebe 3d6 PV temporários até o fim da cena. Verdadeiro (+2 Ck, nível 6): 5d6+2.
-Rank B · Taijutsu · 6 Ck|Lótus Frontal|Sequência de golpes aéreos terminando com um poderoso ataque descendente.
-Rank B · Taijutsu · 6 Ck|Poderoso Furacão da Folha|Chute giratório de alta velocidade.
-Rank B · Taijutsu · 6 Ck|Facada Infernal|Ataque de lâmina extremamente preciso em pontos vitais.
-Rank B · Genjutsu · 6 Ck|Ilusão Demoníaca: Aprisionamento da Árvore Assassina|Prende o alvo em ilusão de raízes estranguladoras.
-Rank B · Genjutsu · 6 Ck|Flauta Demoníaca: Correntes Ilusórias de Som|Cria ilusões auditivas que paralisam.
-Rank B · Fogo · 6 Ck|Estilo Fogo: Bomba do Dragão Flamejante|Dragão de fogo que persegue o alvo.
-Rank B · Fogo · 6 Ck|Estilo Fogo: Grande Aniquilação por Fogo|Explosão massiva de chamas.
-Rank B · Fogo · 6 Ck|Estilo Fogo: Técnica do Grande Dragão de Fogo|Versão maior do dragão flamejante.
-Rank B · Fogo · 6 Ck|Estilo Fogo: Cinzas Ardentes|Nuvem de cinzas incandescentes.
-Rank B · Vento · 6 Ck|Estilo Vento: Atsugai|Rajada cortante de vento.
-Rank B · Vento · 6 Ck|Estilo Vento: Esfera de Vácuo|Esfera de vento comprimido.
-Rank B · Vento · 6 Ck|Estilo Vento: Onda de Vácuo|Onda de choque de ar.
-Rank B · Vento · 6 Ck|Técnica da Grande Foice da Doninha|Lâminas de vento afiadas.
-Rank B · Água · 6 Ck|Estilo Água: Cinco Tubarões Famintos|Invoca 5 tubarões de água.
-Rank B · Água · 6 Ck|Estilo Água: Formação da Parede de Água|Barreira defensiva líquida.
-Rank B · Água · 6 Ck|Estilo Água: Técnica do Grande Braço de Água|Braço gigante de água para agarrar.
-Rank B · Água · 6 Ck|Estilo Água: Onda de Impacto Explosiva|Tsunami controlado.
-Rank B · Água · 6 Ck|Mil Agulhas Voadoras de Água da Morte|Projéteis de água precisos.
-Rank B · Água · 6 Ck|Técnica do Revólver de Água|Jato de água em alta pressão.
-Rank B · Terra · 6 Ck|Estilo Terra: Muralha de Terra|Parede defensiva de rocha.
-Rank B · Terra · 6 Ck|Estilo Terra: Parede de Lama|Barreira de lama pegajosa.
-Rank B · Terra · 6 Ck|Estilo Terra: Técnica Sanduíche|Esmaga o alvo entre duas placas de terra.
-Rank B · Terra · 6 Ck|Estilo Terra: Destruição de Rochas|Desintegração de estruturas rochosas.
-Rank B · Raio · 6 Ck|Estilo Raio: Gian|Disparo direto de raio.
-Rank B · Raio · 6 Ck|Estilo Raio: Pantera Negra|Criatura de eletricidade que persegue alvos.
-Rank B · Raio · 6 Ck|Corte do Raijin Voador|Ataque de espada carregada com raio.
-Rank B · Barreiras e Selamentos · 6 Ck|Barreira: Prisão Cúpula de Terra|Cúpula de terra intransponível.
-Rank B · Barreiras e Selamentos · 6 Ck|Barreira: Formação da Cobertura|Campo de força circular.
-Rank B · Barreiras e Selamentos · 6 Ck|Fuuinjutsu: Octopus Hold|Selamento que imobiliza como tentáculos.
-Rank B · Barreiras e Selamentos · 6 Ck|Parede de Ferro Selada|Barreira metálica indestrutível.
-Rank B · Barreiras e Selamentos · 6 Ck|Método de Formação da Barreira|Técnica para criar barreiras complexas.
-Rank B · Invocações · 6 Ck|Invocação: Rashōmon|Portão gigante de defesa.
-Rank B · Invocações · 6 Ck|Invocação: Dança da Decapitação Rápida|Invoca lâminas voadoras.
+Rank C · Taijutsu · 4 Ck|Grande Furacão da Folha|Padrão · Toque · 1 Ser. 3d4+For. Verdadeiro (+2 Ck, nível 6): 4d6+For e o alvo fica sem agir por um turno.
+Rank C · Taijutsu · 4 Ck|Impacto da Flor de Cerejeira|Padrão · Toque · 1 Ser. 1d20+For com -5 no teste para acertar; terreno difícil em 4 m de diâmetro. Verdadeiro (+4 Ck, nível 5): sem desvantagem, +1 na margem de ameaça, rola de novo o dano se tirar 1 ou 2.
+Rank C · Taijutsu · 4 Ck|Rajada de Leões|Padrão · Toque · 1 Ser. 2d6+Des. Verdadeiro (+2 Ck, nível 5): +1d6 de dano por ponto de For ou Des (o maior).
+Rank C · Genjutsu · 4 Ck|Emboscada Ilusória|Padrão · Médio · Ilusão até 6 m · Cena · Percepção desacredita. Imagem ou som simples; some se você sair a 8 m. Verdadeiro (+1 Ck): até 12 m, imagem e som combinados, odores, sensações e texturas.
+Rank C · Ninjutsu · Fogo · 4 Ck|Jutsu Bola de Fogo|Padrão · Curto · Cone 6 m · Reflexo parcial. 4d4 de Fogo. Verdadeiro (+5 Ck, nível 5): alcance Médio, cone 12 m, 6d6 de Fogo.
+Rank C · Ninjutsu · Fogo · 4 Ck|Técnica Flor de Fênix|Padrão · Médio · 1 Ser · Reflexo parcial. 8d2 de Fogo. Verdadeiro (+5 Ck, nível 5): 8d4 e +4 na DT.
+Rank C · Ninjutsu · Vento · 4 Ck|Grande Destruição|Padrão · Curto · Cone 8 m · Reflexo parcial. 3d5+For de Vento; empurra 8 m. Verdadeiro (+4 Ck, nível 4): desarma, -3 nas perícias por 2 turnos, 4d5.
+Rank C · Ninjutsu · Vento · 4 Ck|Palma Vendaval|Padrão · Médio · Cone 8 m · Reflexo parcial. 1d6 a 1d12 de Impacto; empurra 20 m e 10 m de altura. Verdadeiro (+4 Ck, nível 5): derruba todos os itens e -4 na defesa até o fim da cena (também se esquivar).
+Rank C · Ninjutsu · Água · 4 Ck|Técnica da Prisão de Água|Padrão · Toque · 1 Pessoa · Sustentada · Reflexo anula. Esfera de água: imobiliza e, sem ar, 8 de dano de Água por rodada. Vida da prisão = chakra do usuário + 10. Verdadeiro (+4 Ck, nível 6): até 3 ninjas, alcance curto.
+Rank C · Ninjutsu · Água · 4 Ck|Ondas Furiosas|Padrão · Curto · Cone 9 m · Reflexo anula. 2d10 de Água; empurra 6 m. Verdadeiro (+3 Ck, nível 4): cone 15 m, empurra 12 m mesmo se esquivar.
+Rank C · Ninjutsu · Água · 4 Ck|A Técnica do Clone de Água|Padrão · Pessoal · Cena. 3 cópias ilusórias: +6 na Defesa (cada ataque que erra remove uma; cópia atingida reduz o bônus em 2). Verdadeiro (+5 Ck, nível 5): 5 cópias e +10.
+Rank C · Ninjutsu · Terra · 4 Ck|Deslocamento Subterrâneo|Movimento · Pessoal · Cena. Mergulha no solo; só pode sair ou se deslocar (dobra deslocamento); +8 Defesa e adversários atacam com desvantagem. Verdadeiro (+3 Ck, nível 5): não pode ser acertado enquanto mergulhado.
+Rank C · Ninjutsu · Terra · 4 Ck|Torneamento da Palma Rasgadora de Terra|Padrão · Curto · Esfera 5 m · Reflexo parcial. 4d4+For de Terra; -2 na defesa dos alvos. Verdadeiro (+5 Ck, nível 5): esfera 8 m, 3d8+For, -4 na defesa e 1d6 por turno na área.
+Rank C · Ninjutsu · Raio · 4 Ck|Presas do Raio Rastreador|Padrão · Curto · 1 ser · Reflexo parcial. 4d4 de Raio, +1 na DT. Verdadeiro (+5 Ck, nível 6): golpe inevitável.
+Rank C · Ninjutsu · Raio · 4 Ck|Liberação de Raio: Sobrecarga|Padrão · Pessoal · Cena. +100% de velocidade: um golpe desarmado a mais e +1 em Des. Verdadeiro (+6 Ck, nível 5): +200%, ação padrão extra, +2 em Des; no fim da cena fica 1 dia sem usar chakra.
+Rank C · Ninjutsu · Raio · 4 Ck|Corte Horizontal de Relâmpago Violento|Padrão · Toque · 1 ser. 2d8 de Raio. Verdadeiro (+3 Ck, nível 5): cada uso na cena soma +1d8 de dano (+1d4 se errar).
+Rank C · Ninjutsu · Outros · 4 Ck|Manipulação do Moinho de Vento de Lâminas Triplas|Padrão · Toque · 1/2 seres. Até 4 shurikens que acertam sem falha. Verdadeiro (+6 Ck, nível 6): todas acertam crítico.
+Rank C · Ninjutsu · Outros · 4 Ck|Técnica de Invocação|Completo · Toque · Círculo de 3 m · Cena. Invoca criaturas ou objetos por contrato; é preciso conhecer um usuário que ofereça o contrato.
+Rank C · Ninjutsu · Outros · 4 Ck|Embuir Arma|Completo · Toque · 1 Arma · Cena. Escolha um elemento (Fogo, Raio, Terra, Ar ou Água): a arma causa +1d6 desse tipo. Verdadeiro (+3 Ck, nível 4): +1d8 e +1 no teste de acerto.
+Rank C · Ninjutsu · Outros · 4 Ck|Chakra Cíclico|Ação · Pessoal · Cena. Recebe 3d6 PV temporários até o fim da cena; a vida temporária não se acumula. Verdadeiro (+4 Ck, nível 6): 5d6.
+Rank B · Taijutsu · 9 Ck|Lótus Frontal|Sequência de golpes aéreos terminando com um poderoso ataque descendente.
+Rank B · Taijutsu · 9 Ck|Poderoso Furacão da Folha|Chute giratório de alta velocidade.
+Rank B · Taijutsu · 9 Ck|Facada Infernal|Ataque de lâmina extremamente preciso em pontos vitais.
+Rank B · Genjutsu · 9 Ck|Ilusão Demoníaca: Aprisionamento da Árvore Assassina|Prende o alvo em ilusão de raízes estranguladoras.
+Rank B · Genjutsu · 9 Ck|Flauta Demoníaca: Correntes Ilusórias de Som|Cria ilusões auditivas que paralisam.
+Rank B · Fogo · 9 Ck|Estilo Fogo: Bomba do Dragão Flamejante|Dragão de fogo que persegue o alvo.
+Rank B · Fogo · 9 Ck|Estilo Fogo: Grande Aniquilação por Fogo|Explosão massiva de chamas.
+Rank B · Fogo · 9 Ck|Estilo Fogo: Técnica do Grande Dragão de Fogo|Versão maior do dragão flamejante.
+Rank B · Fogo · 9 Ck|Estilo Fogo: Cinzas Ardentes|Nuvem de cinzas incandescentes.
+Rank B · Vento · 9 Ck|Estilo Vento: Atsugai|Rajada cortante de vento.
+Rank B · Vento · 9 Ck|Estilo Vento: Esfera de Vácuo|Esfera de vento comprimido.
+Rank B · Vento · 9 Ck|Estilo Vento: Onda de Vácuo|Onda de choque de ar.
+Rank B · Vento · 9 Ck|Técnica da Grande Foice da Doninha|Lâminas de vento afiadas.
+Rank B · Água · 9 Ck|Estilo Água: Cinco Tubarões Famintos|Invoca 5 tubarões de água.
+Rank B · Água · 9 Ck|Estilo Água: Formação da Parede de Água|Barreira defensiva líquida.
+Rank B · Água · 9 Ck|Estilo Água: Técnica do Grande Braço de Água|Braço gigante de água para agarrar.
+Rank B · Água · 9 Ck|Estilo Água: Onda de Impacto Explosiva|Tsunami controlado.
+Rank B · Água · 9 Ck|Mil Agulhas Voadoras de Água da Morte|Projéteis de água precisos.
+Rank B · Água · 9 Ck|Técnica do Revólver de Água|Jato de água em alta pressão.
+Rank B · Terra · 9 Ck|Estilo Terra: Muralha de Terra|Parede defensiva de rocha.
+Rank B · Terra · 9 Ck|Estilo Terra: Parede de Lama|Barreira de lama pegajosa.
+Rank B · Terra · 9 Ck|Estilo Terra: Técnica Sanduíche|Esmaga o alvo entre duas placas de terra.
+Rank B · Terra · 9 Ck|Estilo Terra: Destruição de Rochas|Desintegração de estruturas rochosas.
+Rank B · Raio · 9 Ck|Estilo Raio: Gian|Disparo direto de raio.
+Rank B · Raio · 9 Ck|Estilo Raio: Pantera Negra|Criatura de eletricidade que persegue alvos.
+Rank B · Raio · 9 Ck|Corte do Raijin Voador|Ataque de espada carregada com raio.
+Rank B · Barreiras e Selamentos · 9 Ck|Barreira: Prisão Cúpula de Terra|Cúpula de terra intransponível.
+Rank B · Barreiras e Selamentos · 9 Ck|Barreira: Formação da Cobertura|Campo de força circular.
+Rank B · Barreiras e Selamentos · 9 Ck|Fuuinjutsu: Octopus Hold|Selamento que imobiliza como tentáculos.
+Rank B · Barreiras e Selamentos · 9 Ck|Parede de Ferro Selada|Barreira metálica indestrutível.
+Rank B · Barreiras e Selamentos · 9 Ck|Método de Formação da Barreira|Técnica para criar barreiras complexas.
+Rank B · Invocações · 9 Ck|Invocação: Rashōmon|Portão gigante de defesa.
+Rank B · Invocações · 9 Ck|Invocação: Dança da Decapitação Rápida|Invoca lâminas voadoras.
 Clã Hyuuga|Byakugan|2 Ck, dura a cena. Visão de ~360° (50 m), exceto o ponto cego: não pode ser pego desprevenido, a menos que atingido nele. Vê através de objetos, barreiras, fumaça e clones. Bônus em Percepção contra seres/objetos com chakra: nível 1-4 +5, 5-9 +10, 10-14 +15, 15 +30.
 Clã Hyuuga|Punho Suave (estilo)|Ignora resistência a dano; golpes de Taijutsu usam Des e causam dano também nos Pontos de Chakra. Com o chakra do alvo em 0, cada golpe debilita uma parte do corpo.
 Clã Hyuuga|Punho Suave: Agulha de Tenketsu (Nv 2)|3d4+Des de dano no chakra.
@@ -640,14 +653,14 @@ Espírito|Especialista em Elemento|Escolha um elemento: a DT para resistir aos s
 Espírito|Identificação de Jutsu|Identifica todo ninjutsu/genjutsu que perceber.
 Espírito|Técnica Sensorial|Sente a presença de chakra ao redor: +10 em Percepção com pessoas e objetos com chakra e percebe pessoas através de paredes.
 Espírito|Mestre em Elemento|Escolha um elemento: o custo dos jutsus desse elemento diminui em 1 Ck.
-Espírito|Jutsu Potente|Soma sua Men nas rolagens de dano ou cura dos seus jutsus. Pré-req.: Men 2.
+Espírito|Jutsu Potente|Soma seu Esp nas rolagens de dano ou cura dos seus jutsus. Pré-req.: Men 2.
 Espírito|Jutsu Predileto|Escolha um jutsu que conhece: custo reduzido em 1 Ck (acumula com outras reduções).
 Espírito|Especialização em Jutsu|Escolha um jutsu: a DT para resistir a ele aumenta em +2. Pré-req.: Jutsu Predileto.
 Espírito|Personalidade Espiritual|+3 Ck e treinamento em Ninjutsu ou Genjutsu (ou +2 se já for treinado). Pré-req.: Men 2.
 Espírito|Execução de Especialista|Executa jutsus usando só uma mão. Pré-req.: qualquer outro Poder de Espírito.
 Espírito|Segunda Afinidade Elemental|Escolha um segundo elemento de afinidade. Pré-req.: nível 7.
 Espírito|Ninja dos 1000 Jutsus|Sem limite de jutsus que pode aprender. Pré-req.: Men 2.
-Espírito|Afinidade Elemental Menor|Seus jutsus do elemento de afinidade custam -1 Ck. Pré-req.: 2 Poderes de Espírito.
+Espírito|Afinidade Elemental Menor|Seus jutsus do elemento de afinidade ganham +1 na CD. Pré-req.: 2 Poderes de Espírito.
 Espírito|Afinidade Elemental Maior|Seus jutsus do elemento de afinidade causam mais um dado de dano do mesmo tipo. Pré-req.: 4 Poderes de Espírito.
 `),
 item:mk(`
@@ -682,7 +695,6 @@ Equipamento ninja|Veneno Mortal|Patente A · Causa 3d6 de dano por 1d4 turnos ·
 Equipamento ninja|Droga Insípida|Patente A · Quem ingerir sem perceber desmaia em minutos e depois fica horas sem condições de lutar · Espaço 0,5
 Equipamento ninja|Corda|Patente C · Corda de 9 m de comprimento · Espaço 1
 Equipamento ninja|Pomada de Cura|Patente C · Cura 1d4+Cura (ação completa para usar) · Espaço 1
-Armaduras ninja|Armadura de Malha|Patente C · +2 de CD · Espaço 1 · Penalidade -1 em testes de Destreza
 Armaduras ninja|Colete|Patente B · +4 de CD · Espaço 1,5 · Penalidade -3 em testes de Destreza
 Armaduras ninja|Armadura de Placas|Patente S · +6 de CD · Espaço 2 · Penalidade -5 em testes de Destreza
 `)};
