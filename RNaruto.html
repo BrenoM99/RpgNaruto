@@ -347,8 +347,8 @@ function calc(){
   document.querySelectorAll("[data-lab]").forEach(o=>o.textContent=o.dataset.lab+(mm&&MM.includes(o.dataset.lab)?" +2":""));
   const lvl=Math.min(Math.max(n("nivel"),1),15),up=Math.max(lvl-1,0),[pvB,cdB]=ageBase(n("idade")),tot=[];
   document.querySelectorAll("[data-attr]").forEach(o=>o.value=A(o.dataset.attr));
-  document.querySelectorAll("[data-tr]").forEach(o=>o.value=d["sk"+o.dataset.tr+"_t"]?(lvl>>1):0);
-  document.querySelectorAll("[data-tot]").forEach(o=>{const i=+o.dataset.tot;tot[i]=(i===9?nVit:0)+A(o.dataset.a)+(d["sk"+i+"_t"]?(lvl>>1):0)+n("sk"+i+"_b");o.value=tot[i]});
+  document.querySelectorAll("[data-tr]").forEach(o=>o.value=d["sk"+o.dataset.tr+"_t"]?Math.ceil(lvl/2):0);
+  document.querySelectorAll("[data-tot]").forEach(o=>{const i=+o.dataset.tot;tot[i]=(i===9?nVit:0)+A(o.dataset.a)+(d["sk"+i+"_t"]?Math.ceil(lvl/2):0)+n("sk"+i+"_b");o.value=tot[i]});
   E("o_pvm").value=pvB+(PAT[d.patente]||0)+up*(3+n("a_CON"))+nVit*lvl;
   const habs=((d.L||{}).hab||[]).map(x=>hn(x.t));let pcb=0,bj=null;
   habs.forEach(t=>{if(/chakra (incessante|ilimitado)/.test(t))pcb+=2*lvl});
