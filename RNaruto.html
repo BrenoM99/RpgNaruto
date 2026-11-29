@@ -217,7 +217,7 @@ function open(id){
   const name=SP[id]?SP[id].n:(CHARS.find(c=>c[0]===id)||[0,NAMES[id]])[1];
   E("menu").classList.add("hidden");E("sheet").classList.remove("hidden");
   E("sheet").innerHTML=`
-  <label class="pal"><input type="checkbox" data-k="pal"> Paleta</label>${id==="leorio"?`<label class="pal"><input type="checkbox" data-k="dark"> modo escuro pro Murilo parar de Yappin</label>`:""}<div class="bar"><button class="btn" id="back">‹ Personagens</button>${IMG[id]?`<img class="sav" alt="" src="${IMG[id]}">`:DB[id].photo?`<img class="sav ph" alt="" src="${DB[id].photo}">`:`<label class="btn" style="cursor:pointer">Adicionar foto<input type="file" accept="image/*" id="phf" hidden></label>`}<span class="brush" style="font-size:26px">${name}</span><span class="saved" id="st">Salvo automaticamente</span></div>
+  <label class="pal"><input type="checkbox" data-k="pal"> Paleta</label>${id==="leorio"?`<label class="pal"><input type="checkbox" data-k="dark"> modo escuro pro Murilo parar de Yappin</label>`:""}<div class="bar"><button class="btn" id="back">‹ Personagens</button><button class="btn nb" id="rnd">Aleatório</button>${IMG[id]?`<img class="sav" alt="" src="${IMG[id]}">`:DB[id].photo?`<img class="sav ph" alt="" src="${DB[id].photo}">`:`<label class="btn" style="cursor:pointer">Adicionar foto<input type="file" accept="image/*" id="phf" hidden></label>`}<span class="brush" style="font-size:26px">${name}</span><span class="saved" id="st">Salvo automaticamente</span></div>
   <div class="frame"><div class="spread"><div class="pg">
    <div class="head">
     <div><label>Nome</label>${f("nome")}</div><div><label>Idade</label>${f("idade","number","num")}</div><div><label>Jogador</label>${f("jogador")}</div>
@@ -268,6 +268,7 @@ function open(id){
       im.onerror=()=>toast("Não foi possível ler essa imagem");im.src=fr.result};
     fr.readAsDataURL(f);
   };
+  E("rnd").onclick=rndClick;
   E("back").onclick=()=>{E("sheet").classList.add("hidden");E("menu").classList.remove("hidden");cur=null;applyPal();history.replaceState(null,"",location.pathname)};
   E("sheet").oninput=E("sheet").onchange=e=>{
     const el=e.target;if(!el.dataset||!el.dataset.k)return;
@@ -842,6 +843,69 @@ async function pwGo(){
 E("pwo").onclick=pwGo;E("pwy").onclick=pwCreate;E("pwn").onclick=()=>{E("pwc").style.display="none";E("pwe").textContent="";PENDC=null};E("pwx").onclick=()=>E("pw").classList.add("hidden");
 E("pwi").onkeydown=e=>{if(e.key==="Enter")pwGo()};
 E("pwi").oninput=()=>{E("pwe").textContent="";E("pwc").style.display="none";PENDC=null};
+
+const rr=n=>Math.floor(Math.random()*n),pickOf=a=>a[rr(a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rr(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+function okPre(txt,A,tr,lvl){
+  const m=/Pré-req(?:uisitos?)?\.?:\s*(.*)$/i.exec(txt);if(!m)return true;const r=m[1];
+  if(CAT.pod.some(e=>r.includes(e[1])))return false;
+  const K={For:"FOR",Des:"DES",Agi:"DES",Con:"CON",Men:"MEN",Pre:"PRE",Esp:"ESP"};
+  for(const x of r.matchAll(/\b(For|Des|Agi|Con|Men|Pre|Esp)\s+(\d)/g))if(A[K[x[1]]]<+x[2])return false;
+  const sk=[...r.matchAll(/treinad[oa] em ([^\s,.;()]+)/gi),...r.matchAll(/([^\s,.;()]+) treinad[oa]/gi)].map(x=>hn(x[1]));
+  for(const s of sk){const i=SK.findIndex(q=>hn(q[0]).startsWith(s));if(i>=0&&!tr.has(i))return false}
+  const nv=/n[ií]vel\s*(\d+)/i.exec(r);if(nv&&lvl<+nv[1])return false;
+  return true;
+}
+function mkCard(k,e){
+  const o={t:e[1],b:e[2],o:false};
+  if(k==="jut"){const m=/(\d+)\s*Ck/.exec(e[0])||/(\d+)\s*Ck/.exec(e[2]);if(m)o.c=+m[1];o.e=elOf(e[0]+" "+e[1])}
+  if(k==="inv"){const m=ESP_RE.exec(e[2]);if(m)o.s=Number(m[1].replace(",","."))}
+  return o;
+}
+function randomize(){
+  const d=DB[cur],lvl=Math.min(Math.max(Number(d.nivel)||1,1),15);
+  const pts=7+Math.floor(lvl/3)+(lvl>=5?1:0)+(lvl>=8?1:0)+(lvl>=13?1:0),A={};
+  ATTRS.forEach(a=>A[a]=0);
+  for(let i=0;i<pts;i++){const o=shuf(ATTRS).find(a=>A[a]<5);if(!o)break;A[o]++}
+  ATTRS.forEach(a=>d["a_"+a]=A[a]);
+  d.idade=13+rr(27);
+  d.patente=lvl>=13?"Hokage":lvl>=8?"Jounin":lvl>=5?"Chunnin":lvl>=2?"Gennin":"Nenhuma";
+  const nPer=[1,4,8].filter(x=>lvl>=x).length*(1+A.MEN),tr=new Set(shuf(SK.map((_,i)=>i)).slice(0,Math.min(nPer,SK.length)));
+  SK.forEach((_,i)=>d["sk"+i+"_t"]=tr.has(i));
+  d.elem=pickOf(ELOPT);d.elem2="";
+  ["pv_at","pc_at","sub_at","bck_at","pvt","pct"].forEach(k=>delete d[k]);
+  const L=d.L=d.L||{},isCat=(ck)=>new Set(CAT[ck].map(e=>e[1]));
+  const cJ=isCat("jut"),cP=isCat("pod"),cI=isCat("item");
+  // jutsus (1 por nível, com o rank da tabela; limite 6 + Men)
+  const keepJ=(L.jut||[]).filter(x=>x.g||!cJ.has(x.t));
+  const cap=Math.max(1,6+A.MEN-keepJ.filter(x=>!x.g).length),rk=["D","D","C","C","C","B","B","B","B"].slice(0,Math.min(lvl,9));
+  const jn=[CAT.jut.find(e=>e[1]==="Jutsu de Substituição")];
+  rk.slice(1).forEach(R=>{if(jn.length>=cap)return;const pool=CAT.jut.filter(e=>e[0].startsWith("Rank "+R)&&!jn.includes(e));if(pool.length)jn.push(pickOf(pool))});
+  L.jut=[...keepJ,...jn.map(e=>mkCard("jut",e))];
+  // poderes ninja
+  const nPod=[2,3,4,6,7,8,10,12,13,15].filter(x=>lvl>=x).length;
+  const pool=CAT.pod.filter(e=>e[0]!=="Por nível"&&!/^(Aumento de Atributo|Afinidade Elemental)/.test(e[1])&&!/outro Poder/i.test(e[2])&&okPre(e[2],A,tr,lvl));
+  const hn_=shuf(pool).slice(0,nPod);
+  L.hab=[...(L.hab||[]).filter(x=>!cP.has(x.t)),...hn_.map(e=>mkCard("hab",e))];
+  if(hn_.some(e=>e[1]==="Segunda Afinidade Elemental"))d.elem2=pickOf(ELOPT.filter(x=>x!==d.elem));
+  // itens conforme a patente e o espaço
+  const ord="CBAS",lim=ord.indexOf({Nenhuma:"C",Gennin:"C",Chunnin:"B",Jounin:"A",Hokage:"S"}[d.patente]);
+  const keepI=(L.inv||[]).filter(x=>!cI.has(x.t)),max=5+A.FOR;let used=keepI.reduce((s,x)=>s+itemSp(x),0);
+  const sp=e=>{const m=ESP_RE.exec(e[2]);return m?Number(m[1].replace(",",".")):0};
+  const okI=e=>{const m=/Patente ([CBAS])/.exec(e[2]);return !m||ord.indexOf(m[1])<=lim};
+  const chosen=[],add=pl=>{const c=shuf(pl.filter(e=>okI(e)&&!chosen.includes(e)&&used+sp(e)<=max))[0];if(c){chosen.push(c);used+=sp(c);return true}return false};
+  add(CAT.item.filter(e=>/^Armas( leves| pesadas)?$/.test(e[0])));
+  if(rr(2))add(CAT.item.filter(e=>/^Armaduras/.test(e[0])));
+  for(let i=0;i<5;i++)if(!add(CAT.item.filter(e=>e[0]==="Equipamento ninja")))break;
+  L.inv=[...keepI,...chosen.map(e=>mkCard("inv",e))];
+  persist();open(cur);toast("Ficha aleatória gerada");
+}
+function rndClick(){
+  const b=E("rnd");
+  if(b.dataset.arm){clearTimeout(rndClick.t);randomize();return}
+  b.dataset.arm="1";b.textContent="Confirmar? Substitui atributos, perícias, afinidade, jutsus, poderes e itens do livro";
+  rndClick.t=setTimeout(()=>{b.dataset.arm="";b.textContent="Aleatório"},7000);
+}
 const h=location.hash.slice(1);if(CHARS.some(c=>c[0]===h))gate(h);
 </script>
 </body>
